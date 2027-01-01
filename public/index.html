@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duo Devices</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Duo Devices</h1>
+          <p>واجهة أجهزة ذكية مع محادثة وملفات</p>
+        </div>
+        <label class="access-field">
+          <span>Access key</span>
+          <input id="access-key" type="password" autocomplete="off" placeholder="APP_ACCESS_KEY" />
+        </label>
+      </header>
+
+      <section class="controls panel">
+        <label>
+          النموذج
+          <select id="model-select">
+            <option value="">جارٍ التحميل...</option>
+          </select>
+        </label>
+        <label>
+          نوع الجهاز
+          <select id="device-type">
+            <option value="phone">جوال</option>
+            <option value="laptop">لابتوب</option>
+            <option value="computer">كمبيوتر</option>
+            <option value="custom">جهاز مخصص</option>
+          </select>
+        </label>
+        <button id="size-toggle" type="button">تحويل إلى صغير</button>
+        <label>
+          العرض
+          <input id="width-input" type="number" min="240" max="1600" value="390" />
+        </label>
+        <label>
+          الطول
+          <input id="height-input" type="number" min="320" max="1200" value="844" />
+        </label>
+        <button id="apply-size" type="button">تطبيق الحجم</button>
+      </section>
+
+      <section class="workspace">
+        <div id="device-frame" class="device-frame device-phone">
+          <div class="device-notch"></div>
+          <div class="device-screen">
+            <div class="camera-panel">
+              <img id="camera-preview" alt="معاينة الكاميرا" hidden />
+              <div id="camera-placeholder">صورة الكاميرا</div>
+              <input id="camera-input" type="file" accept="image/*" capture="environment" />
+              <button id="save-camera" type="button" hidden>حفظ الصورة في الملفات</button>
+            </div>
+            <div class="chat-panel">
+              <h2>المحادثة</h2>
+              <div id="chat-messages" class="chat-messages"></div>
+              <form id="chat-form">
+                <input id="chat-input" type="text" placeholder="اكتب رسالة..." maxlength="4000" required />
+                <button type="submit">إرسال</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <section class="files-panel panel">
+          <h2>الملفات</h2>
+          <form id="folder-form">
+            <input id="folder-name" type="text" placeholder="اسم المجلد" maxlength="100" required />
+            <button type="submit">إنشاء مجلد</button>
+          </form>
+          <form id="file-form">
+            <input id="file-input" type="file" required />
+            <select id="folder-select">
+              <option value="">بدون مجلد</option>
+            </select>
+            <button type="submit">رفع ملف</button>
+          </form>
+          <div id="files-list"></div>
+        </section>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

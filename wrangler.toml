@@ -1,0 +1,19 @@
+name = "duo-devices"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+MODEL_IDS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duo-devices"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "duo-devices-files"
