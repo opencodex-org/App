@@ -4,10 +4,10 @@
 
 ## الميزات
 
-- اختيار نموذج OpenAI من `MODEL_IDS`.
+- اختيار نموذج Mistral من `MODEL_IDS`.
 - تبديل نوع الجهاز وحجم صغير/كبير وإدخال العرض والطول.
 - معاينة صورة كاميرا عبر Upload أو كاميرا الجوال.
-- محادثة OpenAI عبر Worker مع `OPENAI_API_KEY` المخزّن كـ Secret.
+- محادثة Mistral عبر Worker مع `MISTRAL_API_KEY` المخزّن كـ Secret.
 - إنشاء المجلدات ورفع الملفات والصور وتنزيلها عبر D1 وR2.
 - Access key لحماية API، وموافقة قبل المحادثة ورفع الملفات وإنشاء المجلدات.
 
@@ -29,7 +29,7 @@
 5. ضع معرّفات النماذج مفصولة بفواصل في `vars.MODEL_IDS` داخل `wrangler.toml`.
 6. أضف Secrets:
    ```bash
-   npx wrangler secret put OPENAI_API_KEY
+   npx wrangler secret put MISTRAL_API_KEY
    npx wrangler secret put APP_ACCESS_KEY
    ```
 7. للتشغيل محليًا:
@@ -43,11 +43,24 @@
 
 ## المتغيرات
 
-- `OPENAI_API_KEY`: مفتاح OpenAI، ويجب تخزينه كـ Secret.
+- `MISTRAL_API_KEY`: مفتاح Mistral، ويجب تخزينه كـ Secret.
 - `APP_ACCESS_KEY`: مفتاح وصول للتطبيق، ويُدخل في الواجهة.
-- `MODEL_IDS`: معرّفات النماذج مفصولة بفواصل.
+- `MODEL_IDS`: معرّفات نماذج Mistral مفصولة بفواصل.
 
 الحد الأقصى لحجم الملف هو 2MB. لا ترفع `.env` أو أي Secrets إلى المستودع.
+
+## إعداد اسم AI
+
+عدّل `public/ai.config.json` واكتب `aiCompany` و`aiModelName`:
+
+```json
+{
+  "aiCompany": "",
+  "aiModelName": ""
+}
+```
+
+هذا الملف **غير سري وعام**؛ لا تضع فيه API keys. المفاتيح تبقى في Secrets أو متغيرات البيئة.
 
 ## الاختبارات
 

@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
 const ACCESS_KEY = "test-access-key";
-const API_KEY = "test-openai-key";
+const MISTRAL_API_KEY = "test-mistral-key";
 
 function createEnv(overrides = {}) {
   const statements = [];
   const env = {
     APP_ACCESS_KEY: ACCESS_KEY,
-    OPENAI_API_KEY: API_KEY,
+    MISTRAL_API_KEY: MISTRAL_API_KEY,
     MODEL_IDS: "model-a, model-b",
     DB: {
       prepare(sql) {
@@ -79,7 +79,7 @@ test("chat requires approval", async () => {
   assert.equal(response.status, 403);
 });
 
-test("chat calls OpenAI with sanitized messages", async (t) => {
+test("chat calls Mistral with sanitized messages", async (t) => {
   const { env } = createEnv();
   const originalFetch = globalThis.fetch;
   t.after(() => {
@@ -114,11 +114,11 @@ test("chat calls OpenAI with sanitized messages", async (t) => {
   assert.equal(response.status, 200);
   const data = await response.json();
   assert.equal(data.content, "hello");
-  assert.equal(captured.url, "https://api.openai.com/v1/chat/completions");
+  assert.equal(captured.url, "https://api.mistral.ai/v1/chat/completions");
   const sent = JSON.parse(captured.options.body);
   assert.equal(sent.model, "model-a");
   assert.deepEqual(sent.messages, [{ role: "user", content: "hello" }]);
-  assert.equal(captured.options.headers.authorization, `Bearer ${API_KEY}`);
+  assert.equal(captured.options.headers.authorization, `Bearer ${MISTRAL_API_KEY}`);
 });
 
 test("chat rejects invalid model", async () => {
@@ -186,8 +186,8 @@ test("download unknown file returns 404", async () => {
   assert.equal(response.status, 404);
 });
 
-test("missing OpenAI key returns 503", async () => {
-  const { env } = createEnv({ OPENAI_API_KEY: "" });
+test("missing Mistral key returns 503", async () => {
+  const { env } = createEnv({ MISTRAL_API_KEY: "" });
   const response = await worker.fetch(
     apiRequest("/api/chat", {
       method: "POST",

@@ -39,6 +39,7 @@ const elements = {
   folderSelect: document.querySelector("#folder-select"),
   filesList: document.querySelector("#files-list"),
   status: document.querySelector("#status"),
+  aiInfo: document.querySelector("#ai-info"),
 };
 
 function setStatus(message, isError = false) {
@@ -111,6 +112,19 @@ function renderChat() {
     item.textContent = message.content;
     elements.chatMessages.append(item);
   }
+}
+
+async function loadAiConfig() {
+  try {
+    const response = await fetch("/ai.config.json");
+    if (!response.ok) return;
+    const config = await response.json();
+    const company = typeof config.aiCompany === "string" ? config.aiCompany.trim() : "";
+    const modelName = typeof config.aiModelName === "string" ? config.aiModelName.trim() : "";
+    const label = [company, modelName].filter(Boolean).join(" — ");
+    elements.aiInfo.textContent = label || "واجهة أجهزة ذكية مع محادثة وملفات";
+    if (modelName) document.title = `${modelName} - Duo Devices`;
+  } catch {}
 }
 
 async function loadConfig() {
@@ -274,7 +288,7 @@ elements.chatForm.addEventListener("submit", async (event) => {
     setStatus("اختر نموذجًا أولًا", true);
     return;
   }
-  if (!confirm("إرسال الرسالة إلى OpenAI؟ قد يتم احتساب تكلفة استخدام.")) return;
+  if (!confirm("إرسال الرسالة إلى Mistral؟ قد يتم احتساب تكلفة استخدام.")) return;
 
   const userMessage = { role: "user", content };
   const nextMessages = [...state.messages, userMessage];
@@ -325,5 +339,6 @@ elements.fileForm.addEventListener("submit", async (event) => {
 });
 
 updateDevice();
+loadAiConfig();
 loadConfig();
 if (state.accessKey) loadFiles();

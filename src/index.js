@@ -28,7 +28,7 @@ function requireApproval(request) {
 }
 
 async function handleChat(request, env) {
-  if (!env.OPENAI_API_KEY) return error("OPENAI_API_KEY is not configured", 503);
+  if (!env.MISTRAL_API_KEY) return error("MISTRAL_API_KEY is not configured", 503);
 
   let body;
   try {
@@ -59,23 +59,23 @@ async function handleChat(request, env) {
 
   let response;
   try {
-    response = await fetch("https://api.openai.com/v1/chat/completions", {
+    response = await fetch("https://api.mistral.ai/v1/chat/completions", {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        authorization: `Bearer ${env.MISTRAL_API_KEY}`,
       },
       body: JSON.stringify({ model, messages: sanitizedMessages }),
     });
   } catch {
-    return error("OpenAI request failed", 502);
+    return error("Mistral request failed", 502);
   }
 
-  if (!response.ok) return error("OpenAI request failed", 502);
+  if (!response.ok) return error("Mistral request failed", 502);
 
   const data = await response.json();
   const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== "string") return error("OpenAI returned an invalid response", 502);
+  if (typeof content !== "string") return error("Mistral returned an invalid response", 502);
   return json({ content });
 }
 
@@ -198,7 +198,7 @@ export default {
     const path = url.pathname;
 
     if (path === "/api/config" && request.method === "GET") {
-      return json({ models: modelsFromEnv(env), aiConfigured: Boolean(env.OPENAI_API_KEY), accessConfigured: Boolean(env.APP_ACCESS_KEY) });
+      return json({ models: modelsFromEnv(env), aiConfigured: Boolean(env.MISTRAL_API_KEY), accessConfigured: Boolean(env.APP_ACCESS_KEY) });
     }
 
     if (path.startsWith("/api/")) {
